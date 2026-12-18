@@ -1,12 +1,18 @@
 # Morpheus
 
+[![CI](https://github.com/itzmidinesh/morpheus/actions/workflows/ci.yml/badge.svg)](https://github.com/itzmidinesh/morpheus/actions/workflows/ci.yml)
+[![Hex.pm](https://img.shields.io/hexpm/v/morpheus.svg)](https://hex.pm/packages/morpheus)
+[![Downloads](https://img.shields.io/hexpm/dt/morpheus.svg)](https://hex.pm/packages/morpheus)
+[![HexDocs](https://img.shields.io/badge/hex-docs-purple.svg)](https://hexdocs.pm/morpheus)
+[![License](https://img.shields.io/hexpm/l/morpheus.svg)](https://github.com/itzmidinesh/morpheus/blob/main/LICENSE)
+
 Morpheus is an Elixir library designed to seamlessly convert between `camelCase` and `snake_case` in Phoenix projects. It provides a simple and efficient way to transform map keys, making it easier to work with different naming conventions in your APIs.
 
 ## Motivation
 
 This library was inspired by [proper_case](https://hex.pm/packages/proper_case), which hasn't been updated since May 2020. Morpheus was created as a modern alternative with:
 
-- Compatibility with latest Elixir (1.17)
+- Compatible with Elixir 1.17 and newer, tested in CI on 1.17 and the latest release
 - Minimal dependencies (only Jason required)
 - Focus on the most common use case: converting between snake_case and camelCase
 - Lightweight and simple API
