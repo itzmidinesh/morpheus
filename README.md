@@ -193,7 +193,7 @@ Please make sure to update tests as appropriate and adhere to the Elixir style g
 
 ## License
 
-Morpheus is released under the MIT License. See the [LICENSE](LICENSE) file for details.
+Morpheus is released under the MIT License. See the [LICENSE](https://github.com/itzmidinesh/morpheus/blob/main/LICENSE) file for details.
 
 ## Author
 

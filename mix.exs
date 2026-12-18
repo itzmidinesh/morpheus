@@ -1,15 +1,20 @@
 defmodule Morpheus.MixProject do
   use Mix.Project
 
+  @version "0.2.0"
+  @source_url "https://github.com/itzmidinesh/morpheus"
+
   def project do
     [
       app: :morpheus,
-      version: "0.2.0",
+      version: @version,
       elixir: "~> 1.17",
       start_permanent: Mix.env() == :prod,
       deps: deps(),
       description: description(),
-      package: package()
+      package: package(),
+      source_url: @source_url,
+      docs: docs()
     ]
   end
 
@@ -35,11 +40,20 @@ defmodule Morpheus.MixProject do
     "Morpheus is an Elixir library for converting between camelCase and snake_case in Phoenix projects."
   end
 
+  defp docs do
+    [
+      main: "readme",
+      extras: ["README.md", "CHANGELOG.md"],
+      source_url: @source_url,
+      source_ref: "v#{@version}"
+    ]
+  end
+
   defp package do
     [
       files: ~w(lib .formatter.exs mix.exs README* LICENSE* CHANGELOG*),
       licenses: ["MIT"],
-      links: %{"GitHub" => "https://github.com/itzmidinesh/morpheus"},
+      links: %{"GitHub" => @source_url, "Changelog" => "#{@source_url}/blob/main/CHANGELOG.md"},
       maintainers: ["Dinesh Anbazhagan"],
       authors: ["Dinesh Anbazhagan"]
     ]
