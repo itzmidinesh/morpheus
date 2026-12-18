@@ -11,7 +11,7 @@ defmodule Morpheus do
 
       def deps do
         [
-          {:morpheus, "~> 0.1.2"}
+          {:morpheus, "~> 0.2.0"}
         ]
       end
 
