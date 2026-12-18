@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-18
+
+### Changed
+
+- `Morpheus.Plugs.SnakeCaseParams` now also converts `conn.query_params`, `conn.body_params` and `conn.path_params`, so they match the already converted `conn.params`. Code that read camelCase keys from those maps directly (for example `conn.query_params["pageSize"]`) must now use the snake_case keys.
+
 ## [0.1.2] - 2025-03-24
 
 ### Changed
