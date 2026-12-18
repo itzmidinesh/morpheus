@@ -153,6 +153,8 @@ end
 
 This allows you to work with `snake_case` in your Elixir code while maintaining `camelCase` in your API interface.
 
+The plug converts `conn.params` as well as `conn.query_params`, `conn.body_params` and `conn.path_params`, so code that reads those maps directly (for example a pagination or filtering library reading `conn.query_params`) also sees `snake_case` keys.
+
 ## Advanced Usage
 
 ### Handling Mixed Keys

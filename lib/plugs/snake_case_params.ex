@@ -37,14 +37,14 @@ defmodule Morpheus.Plugs.SnakeCaseParams do
   ## Key Features
 
     * Recursive conversion of nested maps and lists
-    * Works with both query parameters and request body
+    * Works with query, body and path parameters
     * Converts all parameter keys while preserving values
     * Zero configuration required
 
   ## Important Notes
 
     * All camelCase keys will be converted to snake_case
-    * The conversion modifies the `params` field of the connection
+    * The conversion modifies `params`, `query_params`, `body_params` and `path_params` on the connection
     * If you need to preserve certain camelCase keys, handle them separately in your controller
   """
 
@@ -66,8 +66,10 @@ defmodule Morpheus.Plugs.SnakeCaseParams do
   @doc """
   Converts connection parameters from camelCase to snake_case.
 
-  Called at runtime for each request. Processes both URL query parameters
-  and request body parameters.
+  Called at runtime for each request. Converts the merged `conn.params` as
+  well as `conn.query_params`, `conn.body_params` and `conn.path_params`, so
+  code that reads any of them directly also gets snake_case keys. Maps that
+  haven't been fetched yet (`Plug.Conn.Unfetched`) are left unchanged.
 
   ## Parameters
 
@@ -92,8 +94,15 @@ defmodule Morpheus.Plugs.SnakeCaseParams do
       conn.params
       #=> %{"user_profile" => %{"first_name" => "John"}}
   """
-  def call(%{params: params} = conn, _opts) do
-    params = Morpheus.convert_map_keys(params, &Morpheus.camel_to_snake/1)
-    %{conn | params: params}
+  def call(conn, _opts) do
+    %{
+      conn
+      | params: to_snake_case(conn.params),
+        query_params: to_snake_case(conn.query_params),
+        body_params: to_snake_case(conn.body_params),
+        path_params: to_snake_case(conn.path_params)
+    }
   end
+
+  defp to_snake_case(params), do: Morpheus.convert_map_keys(params, &Morpheus.camel_to_snake/1)
 end

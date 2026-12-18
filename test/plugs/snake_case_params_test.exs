@@ -281,4 +281,75 @@ defmodule Morpheus.Plugs.SnakeCaseParamsTest do
              }
     end
   end
+
+  describe "call/2 after Plug.Parsers" do
+    @parsers Plug.Parsers.init(parsers: [:urlencoded, :json], json_decoder: Jason, pass: ["*/*"])
+
+    defp parse(conn) do
+      conn
+      |> Plug.Conn.put_req_header("content-type", "application/json")
+      |> Plug.Parsers.call(@parsers)
+    end
+
+    test "converts query_params" do
+      conn =
+        conn(:get, "/users?pageSize=10&sortBy=createdAt")
+        |> parse()
+        |> SnakeCaseParams.call([])
+
+      assert conn.query_params == %{"page_size" => "10", "sort_by" => "createdAt"}
+      assert conn.params == %{"page_size" => "10", "sort_by" => "createdAt"}
+    end
+
+    test "converts body_params" do
+      conn =
+        conn(
+          :post,
+          "/users",
+          Jason.encode!(%{"firstName" => "John", "userProfile" => %{"lastName" => "Doe"}})
+        )
+        |> parse()
+        |> SnakeCaseParams.call([])
+
+      assert conn.body_params == %{
+               "first_name" => "John",
+               "user_profile" => %{"last_name" => "Doe"}
+             }
+    end
+
+    test "converts path_params" do
+      conn =
+        conn(:get, "/users/5")
+        |> Map.put(:path_params, %{"userId" => "5"})
+        |> SnakeCaseParams.call([])
+
+      assert conn.path_params == %{"user_id" => "5"}
+    end
+
+    test "converts query, body and path params together" do
+      conn =
+        conn(:post, "/users/5?pageSize=10", Jason.encode!(%{"firstName" => "John"}))
+        |> Map.put(:path_params, %{"userId" => "5"})
+        |> parse()
+        |> SnakeCaseParams.call([])
+
+      assert conn.query_params == %{"page_size" => "10"}
+      assert conn.body_params == %{"first_name" => "John"}
+      assert conn.path_params == %{"user_id" => "5"}
+
+      assert conn.params == %{
+               "page_size" => "10",
+               "first_name" => "John",
+               "user_id" => "5"
+             }
+    end
+
+    test "leaves unfetched params unchanged" do
+      conn = conn(:get, "/users?pageSize=10") |> SnakeCaseParams.call([])
+
+      assert %Plug.Conn.Unfetched{aspect: :query_params} = conn.query_params
+      assert %Plug.Conn.Unfetched{aspect: :body_params} = conn.body_params
+      assert %Plug.Conn.Unfetched{aspect: :params} = conn.params
+    end
+  end
 end
